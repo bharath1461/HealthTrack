@@ -51,18 +51,6 @@ export default function RegisterPage() {
     setLoading(false);
   };
 
-  const handleGoogleSignup = async () => {
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: {
-        redirectTo: `${window.location.origin}/auth/callback`,
-      },
-    });
-    if (error) {
-      setError(error.message);
-    }
-  };
-
   if (success) {
     return (
       <div className="auth-screen min-h-screen flex flex-col items-center justify-center p-6 bg-[#FAFAF9]">
@@ -117,10 +105,10 @@ export default function RegisterPage() {
 
         {/* Auth Card */}
         <div className="bg-white rounded-2xl p-8 shadow-[0_8px_40px_rgba(15,118,110,0.04)] border border-stone-100">
-          {/* Google Signup */}
           <button
-            onClick={handleGoogleSignup}
-            className="w-full flex items-center justify-center gap-3 py-3 px-4 bg-stone-50 hover:bg-stone-100 transition-colors rounded-xl font-medium text-stone-700 border border-stone-200 mb-6"
+            aria-hidden="true"
+            tabIndex={-1}
+            className="hidden"
           >
             <svg width="20" height="20" viewBox="0 0 24 24">
               <path
@@ -147,7 +135,7 @@ export default function RegisterPage() {
           <div className="relative flex items-center mb-6">
             <div className="flex-grow border-t border-stone-200" />
             <span className="flex-shrink mx-4 text-xs font-semibold text-stone-400 tracking-widest">
-              OR EMAIL
+              EMAIL SIGN UP
             </span>
             <div className="flex-grow border-t border-stone-200" />
           </div>

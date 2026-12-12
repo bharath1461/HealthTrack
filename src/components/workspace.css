@@ -147,7 +147,10 @@
 }
 .ht .panorama {
   padding: 31px 38px;
-  background: #eceaff url("/alpine.webp") center/100% 100% no-repeat;
+  background:
+    radial-gradient(circle at 88% 18%, #ffffffb8 0 7%, transparent 24%),
+    radial-gradient(circle at 76% 100%, #d9d5ff 0 16%, transparent 42%),
+    linear-gradient(118deg, #f1efff 0%, #e8e5ff 54%, #ded9ff 100%);
   border-radius: 23px;
 }
 .ht .date {
@@ -534,8 +537,9 @@
     width: 30%;
   }
   .ht .panorama {
-    background-size: cover;
-    background-position: 38%;
+    background:
+      radial-gradient(circle at 88% 18%, #ffffffb8 0 7%, transparent 24%),
+      linear-gradient(118deg, #f1efff 0%, #e2dfff 100%);
   }
   .ht nav {
     gap: 18px;
@@ -576,7 +580,9 @@
   }
   .ht .panorama {
     padding: 24px;
-    background-position: 28%;
+    background:
+      radial-gradient(circle at 88% 18%, #ffffffb8 0 7%, transparent 24%),
+      linear-gradient(118deg, #f1efff 0%, #e2dfff 100%);
   }
   .ht .top {
     height: 66px;
@@ -604,9 +610,8 @@
   .ht .panorama {
     padding: 22px 19px 72px;
     background:
-      linear-gradient(180deg, #eeebff 20%, #eeebffbf 48%, transparent 78%),
-      url("/alpine.webp") 84% bottom/auto 165px no-repeat,
-      #eeebff;
+      radial-gradient(circle at 92% 15%, #ffffffc2 0 9%, transparent 32%),
+      linear-gradient(160deg, #f0eeff 0%, #e1ddff 100%);
   }
   .ht h1 {
     font-size: clamp(21px, 6.2vw, 30px);

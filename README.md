@@ -22,4 +22,4 @@ Open **Settings → Demo mode**. The standalone `/demo` route uses a fictional p
 
 ## Artwork
 
-Regenerate the alpine panorama with `node scripts/landscape.cjs` using Sharp. The app serves Plus Jakarta Sans locally.
+The dashboard welcome card uses a lightweight CSS gradient so it stays crisp and calm across screen sizes. Plus Jakarta Sans is served locally.
