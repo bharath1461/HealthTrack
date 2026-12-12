@@ -46,6 +46,25 @@ export function clock(time: string) {
   const h = Number(time.slice(0, 2));
   return (h % 12 || 12) + time.slice(2) + (h >= 12 ? " PM" : " AM");
 }
+
+export function doseHistory({ meds, logs }: Journal) {
+  const byId = new Map(meds.map((med) => [med.id, med]));
+  return Object.entries(logs).flatMap(([key, detail]) => {
+    // Only the first colon separates the day. A schedule ID can end in @HH:MM.
+    const separator = key.indexOf(":");
+    if (separator < 1) return [];
+    const med = byId.get(key.slice(separator + 1));
+    if (!med) return [];
+    return [{
+      day: key.slice(0, separator),
+      time: med.time,
+      title: med.name + " · " + med.dose,
+      detail,
+      type: "Doses",
+    }];
+  });
+}
+
 export function schedule(data: Journal, day: string) {
   return data.meds
     .filter(

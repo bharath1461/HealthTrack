@@ -28,6 +28,7 @@ import {
   type Medication,
   shift,
   dateKey,
+  doseHistory,
   pretty,
   clock,
   schedule,
@@ -332,17 +333,7 @@ export default function Workspace({
       detail: r.value + " " + measures[r.kind],
       type: "Readings",
     })),
-    ...Object.entries(data.logs).map(([k, detail]) => {
-      const [d, code] = k.split(":"),
-        m = data.meds.find((item) => item.id === code)!;
-      return {
-        day: d,
-        time: m.time,
-        title: m.name + " · " + m.dose,
-        detail,
-        type: "Doses",
-      };
-    }),
+    ...doseHistory(data),
   ]
     .reverse()
     .sort((a, b) => (b.day + b.time).localeCompare(a.day + a.time));
