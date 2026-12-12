@@ -31,6 +31,8 @@ export default function ProtectedLayout({
   const router = useRouter();
   const supabase = createClient();
 
+  if (pathname === "/dashboard") return <>{children}</>;
+
   const handleSignOut = async () => {
     await supabase.auth.signOut();
     router.push("/login");

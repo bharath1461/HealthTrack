@@ -2,10 +2,10 @@
   "name": "HealthTrack",
   "short_name": "HealthTrack",
   "description": "Track medications, monitor health metrics, and share reports with your healthcare provider.",
-  "start_url": "/dashboard",
+  "start_url": "/",
   "display": "standalone",
   "background_color": "#FAFAF9",
-  "theme_color": "#0F766E",
+  "theme_color": "#5745ed",
   "orientation": "portrait-primary",
   "scope": "/",
   "icons": [

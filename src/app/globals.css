@@ -7,7 +7,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
+  --font-sans: "Plus Jakarta Sans Variable", system-ui, sans-serif;
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
 
@@ -56,10 +56,20 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 
   /* HealthTrack Custom Colors */
-  --color-teal-primary: #0F766E;
+  --color-teal-primary: #5544e6;
   --color-teal-dark: #005C55;
-  --color-teal-light: #80D5CB;
-  --color-teal-50: #f0fdfa;
+  --color-teal-light: #bab5ff;
+  --color-teal-50: var(--color-indigo-50);
+  --color-teal-100: var(--color-indigo-100);
+  --color-teal-200: var(--color-indigo-200);
+  --color-teal-300: var(--color-indigo-300);
+  --color-teal-400: var(--color-indigo-400);
+  --color-teal-500: var(--color-indigo-500);
+  --color-teal-600: var(--color-indigo-600);
+  --color-teal-700: var(--color-indigo-700);
+  --color-teal-800: var(--color-indigo-800);
+  --color-teal-900: var(--color-indigo-900);
+  --color-teal-950: var(--color-indigo-950);
   --color-surface-container: #EEEEED;
   --color-surface-low: #F4F4F3;
   --color-surface-high: #E8E8E7;
@@ -77,32 +87,32 @@
   --card-foreground: #1C1917;
   --popover: #FFFFFF;
   --popover-foreground: #1C1917;
-  --primary: #0F766E;
+  --primary: #5544e6;
   --primary-foreground: #FFFFFF;
   --secondary: #F5F5F4;
   --secondary-foreground: #57534E;
   --muted: #F5F5F4;
   --muted-foreground: #78716C;
   --accent: #F0FDFA;
-  --accent-foreground: #0F766E;
+  --accent-foreground: #5544e6;
   --destructive: #ba1a1a;
   --border: #E7E5E4;
   --input: #E7E5E4;
-  --ring: #0F766E;
-  --chart-1: #0F766E;
-  --chart-2: #80D5CB;
+  --ring: #5544e6;
+  --chart-1: #5544e6;
+  --chart-2: #bab5ff;
   --chart-3: #005C55;
   --chart-4: #A78BFA;
   --chart-5: #FFB77D;
   --radius: 0.75rem;
   --sidebar: #FAFAF8;
   --sidebar-foreground: #1C1917;
-  --sidebar-primary: #0F766E;
+  --sidebar-primary: #5544e6;
   --sidebar-primary-foreground: #FFFFFF;
   --sidebar-accent: #F0FDFA;
-  --sidebar-accent-foreground: #0F766E;
+  --sidebar-accent-foreground: #5544e6;
   --sidebar-border: #E7E5E4;
-  --sidebar-ring: #0F766E;
+  --sidebar-ring: #5544e6;
 }
 
 .dark {
@@ -113,31 +123,31 @@
   --card-foreground: #E8E1DF;
   --popover: #1D1B1A;
   --popover-foreground: #E8E1DF;
-  --primary: #80D5CB;
+  --primary: #bab5ff;
   --primary-foreground: #003733;
   --secondary: #2C2928;
   --secondary-foreground: #E8E1DF;
   --muted: #2C2928;
   --muted-foreground: #A8A29E;
   --accent: #1D1B1A;
-  --accent-foreground: #80D5CB;
+  --accent-foreground: #bab5ff;
   --destructive: #FF897A;
   --border: rgba(255, 255, 255, 0.1);
   --input: rgba(255, 255, 255, 0.15);
-  --ring: #80D5CB;
-  --chart-1: #80D5CB;
-  --chart-2: #0F766E;
+  --ring: #bab5ff;
+  --chart-1: #bab5ff;
+  --chart-2: #5544e6;
   --chart-3: #005C55;
   --chart-4: #A78BFA;
   --chart-5: #FFB77D;
   --sidebar: #1D1B1A;
   --sidebar-foreground: #E8E1DF;
-  --sidebar-primary: #80D5CB;
+  --sidebar-primary: #bab5ff;
   --sidebar-primary-foreground: #003733;
   --sidebar-accent: #2C2928;
-  --sidebar-accent-foreground: #80D5CB;
+  --sidebar-accent-foreground: #bab5ff;
   --sidebar-border: rgba(255, 255, 255, 0.1);
-  --sidebar-ring: #80D5CB;
+  --sidebar-ring: #bab5ff;
 }
 
 @layer base {
@@ -158,25 +168,43 @@
     background: white !important;
     font-size: 12px;
   }
-  .print\\:hidden {
+  .print\:hidden {
     display: none !important;
   }
-  .print\\:p-2 {
+  .print\:p-2 {
     padding: 0.5rem !important;
   }
-  .print\\:space-y-4 > :not([hidden]) ~ :not([hidden]) {
+  .print\:space-y-4 > :not([hidden]) ~ :not([hidden]) {
     margin-top: 1rem !important;
   }
-  .print\\:border {
+  .print\:border {
     border: 1px solid #d6d3d1 !important;
   }
-  .print\\:border-stone-200 {
+  .print\:border-stone-200 {
     border-color: #e7e5e4 !important;
   }
-  .print\\:border-none {
+  .print\:border-none {
     border: none !important;
   }
   * {
     box-shadow: none !important;
   }
 }
+
+.auth-screen {
+  background: linear-gradient(#f6f5ff 0%,#f6f5ffbb 54%,#eae8ff33), url('/alpine.webp') right bottom / auto 46% no-repeat, #f6f5ff;
+  color-scheme: light;
+  color: #191b38;
+}
+.auth-screen main {
+  background: #ffffffed;
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 14px 65px #27226512;
+}
+.auth-screen main > div.bg-white {
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+.auth-screen input { color: #191b38; background: white; }

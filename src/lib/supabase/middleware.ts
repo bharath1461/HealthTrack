@@ -39,6 +39,8 @@ export async function updateSession(request: NextRequest) {
     request.nextUrl.pathname.startsWith("/medications") ||
     request.nextUrl.pathname.startsWith("/health") ||
     request.nextUrl.pathname.startsWith("/reports") ||
+    request.nextUrl.pathname.startsWith("/profile") ||
+    request.nextUrl.pathname.startsWith("/notifications") ||
     request.nextUrl.pathname.startsWith("/settings");
 
   if (!user && isProtectedRoute) {

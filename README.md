@@ -1,36 +1,25 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# HealthTrack
 
-## Getting Started
+HealthTrack is a Next.js 16 and React 19 medication and wellness tracker built in TypeScript. The home page opens the authenticated dashboard or redirects to sign-in.
 
-First, run the development server:
+## Run locally
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Use Node 22 or 24 and run `npm ci`. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in .env.local for the existing Supabase project. Run `npm run dev` and visit http://localhost:3000. For production use `npm run build` then `npm start`.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The existing database must supply profiles, medications, dose_logs, health_logs and the report tables with per-user access policies. This checkout does not include migrations. Check authentication callback URLs and access policies before deploying to a new backend. Never supply a service role key to the browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Show the app
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open **Settings → Demo mode**. The standalone `/demo` route uses a fictional profile and in-memory records only. Refresh to reset or use **Exit demo** to return to the normal account flow. End screen sharing before returning to personal information. The demo route also works locally without Supabase configuration.
 
-## Learn More
+## Dashboard
 
-To learn more about Next.js, take a look at the following resources:
+- Log heart rate, blood pressure or weight. Blood pressure charts plot systolic values. Health logs provide additional metrics.
+- Mark a scheduled dose as taken, skip it or undo a recorded status. Use Manage medications for advanced schedules.
+- Adherence uses scheduled doses including later times today. Historical schedules are estimated from current prescriptions and recorded doses. History shows up to 1,000 recent records per log table.
+- The bell controls in-page reminders for the current dashboard session. These depend on local time and a running tab. Closing, suspending or reloading the tab can interrupt reminders or reset preferences.
+- The dashboard is a tracking tool and should not be relied on for clinical decisions or time-critical alerts.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Artwork
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Regenerate the alpine panorama with `node scripts/landscape.cjs` using Sharp. The app serves Plus Jakarta Sans locally.

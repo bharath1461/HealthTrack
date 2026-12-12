@@ -91,6 +91,8 @@ export default function SettingsPage() {
     <div className="max-w-2xl mx-auto space-y-8 p-4">
       <div>
         <h1 className="text-3xl font-extrabold tracking-tight text-stone-900 dark:text-stone-100">Settings</h1>
+        <a href="/demo" className="inline-flex mt-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-3 text-sm font-bold">Demo mode</a>
+        <p className="text-sm mt-2 text-stone-500">Show a fictional profile. Demo changes disappear when you leave.</p>
         <p className="text-stone-500 dark:text-stone-400 mt-1">Manage your account and preferences.</p>
       </div>
 

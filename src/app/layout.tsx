@@ -1,13 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import "@fontsource-variable/plus-jakarta-sans/index.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
-
-const inter = Inter({
-  variable: "--font-sans",
-  subsets: ["latin"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "HealthTrack — Your Health Companion",
@@ -21,17 +15,15 @@ export const metadata: Metadata = {
     title: "HealthTrack",
   },
   icons: {
-    icon: "/icons/icon-192.png",
+    icon: "/pulse.svg",
     apple: "/icons/icon-192.png",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0F766E",
+  themeColor: "#5745ed",
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
 };
 
 export default function RootLayout({
@@ -40,7 +32,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} h-full antialiased`}>
+    <html lang="en" suppressHydrationWarning className="h-full antialiased">
       <body className="min-h-full flex flex-col font-sans">
         <ThemeProvider
           attribute="class"
@@ -65,3 +57,4 @@ export default function RootLayout({
     </html>
   );
 }
+export const dynamic = "force-dynamic";

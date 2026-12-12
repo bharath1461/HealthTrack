@@ -1,0 +1,740 @@
+.ht {
+  --purple: #5746eb;
+  --ink: #191b38;
+  --grey: #696e86;
+  --line: #e8e9f2;
+  background: #f7f8fd;
+  color: var(--ink);
+  color-scheme: light;
+  min-height: 100vh;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+.ht :is(button, a, select) {
+  cursor: pointer;
+  transition:
+    color 0.18s,
+    background 0.18s,
+    box-shadow 0.18s,
+    transform 0.18s;
+}
+.ht button:active {
+  transform: scale(0.975);
+}
+.ht :focus-visible {
+  outline: 3px solid #887df7;
+  outline-offset: 3px;
+}
+.ht svg:not(.spark) {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.9;
+  flex-shrink: 0;
+}
+.ht .frame {
+  width: min(1180px, 90%);
+  margin: auto;
+}
+.ht header {
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+.ht
+  :is(
+    .top,
+    .tools,
+    .account,
+    .brand,
+    nav,
+    nav button,
+    .date,
+    .primary,
+    .label,
+    .row,
+    h2,
+    .link,
+    .medtitle,
+    .time,
+    .state,
+    .record,
+    .option,
+    .heading,
+    footer,
+    .notice
+  ) {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.ht :is(.top, .heading, .row, .record, footer, .notice) {
+  justify-content: space-between;
+}
+.ht .top {
+  height: 80px;
+}
+.ht .brand {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+.ht .brand svg {
+  width: 36px;
+  height: 36px;
+  color: var(--purple);
+  stroke-width: 2.6;
+}
+.ht nav {
+  height: 100%;
+  gap: clamp(20px, 3vw, 44px);
+}
+.ht nav button {
+  font-weight: 650;
+  color: var(--grey);
+  height: 100%;
+  position: relative;
+}
+.ht nav button:is([aria-current], :hover),
+.ht .link,
+.ht h1 span,
+.ht h2 svg,
+.ht .option:hover {
+  color: var(--purple);
+}
+.ht nav button[aria-current]:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 3px;
+  background: var(--purple);
+  border-radius: 4px;
+}
+.ht .tools {
+  gap: 22px;
+}
+.ht .bell {
+  position: relative;
+  padding: 6px;
+}
+.ht .bell svg {
+  width: 22px;
+  height: 22px;
+}
+.ht .bell i {
+  position: absolute;
+  right: 5px;
+  top: 4px;
+  width: 10px;
+  height: 10px;
+  background: var(--purple);
+  border: 2px solid white;
+  border-radius: 50%;
+}
+.ht .account b {
+  display: grid;
+  place-items: center;
+  background: #e6e2ff;
+  color: #4e3bd0;
+  border-radius: 50%;
+  width: 39px;
+  height: 39px;
+}
+.ht .account svg {
+  width: 16px;
+}
+.ht main {
+  padding: 30px 0;
+}
+.ht .panorama {
+  padding: 31px 38px;
+  background: #eceaff url("/alpine.webp") center/100% 100% no-repeat;
+  border-radius: 23px;
+}
+.ht .date {
+  color: #53527a;
+  font-size: 13px;
+  font-weight: 650;
+}
+.ht .date svg {
+  width: 16px;
+}
+.ht h1 {
+  font-size: clamp(31px, 3.05vw, 42px);
+  letter-spacing: -0.055em;
+  line-height: 1.25;
+  font-weight: 800;
+  margin: 12px 0 7px;
+}
+.ht p {
+  color: #585b75;
+  font-size: 15px;
+}
+.ht .primary {
+  background: var(--purple);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-weight: 700;
+  box-shadow: 0 4px 10px #4238bd20;
+}
+.ht .panorama .primary,
+.ht dialog .primary {
+  margin-top: 23px;
+}
+.ht .primary:hover,
+.ht .state:not(.Taken, .Skipped):hover {
+  background: #4231d5;
+  color: white;
+}
+.ht .stats,
+.ht .columns {
+  display: grid;
+  gap: 22px;
+}
+.ht .stats {
+  grid-template-columns: repeat(3, 1fr);
+  margin: 24px 0;
+}
+.ht .panel {
+  border-radius: 20px;
+  background: white;
+  border: 1px solid var(--line);
+  box-shadow:
+    0 3px 8px #2d246804,
+    0 1px 2px #2d246803;
+  min-width: 0;
+}
+.ht .stat {
+  text-align: left;
+  padding: 21px 24px 22px;
+  position: relative;
+}
+.ht .stat:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px #28226310;
+}
+.ht .s0 {
+  --color: #f05275;
+  --tint: #ffebf0;
+}
+.ht .s1 {
+  --color: #7356ed;
+  --tint: #f0ebff;
+}
+.ht .s2 {
+  --color: #2187f7;
+  --tint: #e8f4ff;
+}
+.ht .label {
+  font-size: 15px;
+  font-weight: 700;
+  gap: 11px;
+}
+.ht em,
+.ht .medicon {
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--tint);
+  color: var(--color);
+  width: 38px;
+  height: 38px;
+  flex: none;
+}
+.ht em svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 2.2;
+}
+.ht .value {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.3;
+  margin: 14px 0 5px;
+}
+.ht .value small {
+  font-size: 14px;
+  letter-spacing: 0;
+  font-weight: 550;
+  color: var(--grey);
+}
+.ht .stamp,
+.ht small {
+  font-size: 12px;
+  color: var(--grey);
+  letter-spacing: 0;
+}
+.ht .spark {
+  width: 40%;
+  position: absolute;
+  right: 5%;
+  bottom: 17%;
+  color: var(--color);
+}
+.ht .s1 .spark {
+  width: 36%;
+}
+.ht .columns {
+  grid-template-columns: 1.55fr 1fr;
+  align-items: start;
+}
+.ht .block {
+  padding: 24px 26px 10px;
+}
+.ht h2 {
+  font-size: 19px;
+  letter-spacing: -0.04em;
+  font-weight: 750;
+  gap: 11px;
+}
+.ht h2 svg {
+  width: 23px;
+  height: 23px;
+  stroke-width: 2.1;
+}
+.ht .link {
+  font-size: 13px;
+  font-weight: 700;
+  gap: 6px;
+}
+.ht .link:hover {
+  text-decoration: underline;
+}
+.ht .link svg,
+.ht .time svg,
+.ht .state svg {
+  width: 16px;
+}
+.ht .row {
+  margin-bottom: 12px;
+  min-height: 34px;
+}
+.ht .medicine {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 22% 112px 22px;
+  gap: 14px;
+  padding: 16px 0;
+}
+.ht .medicine + .medicine,
+.ht .record,
+.ht .option {
+  border-top: 1px solid #eeeff6;
+}
+.ht .medtitle {
+  gap: 14px;
+  text-align: left;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+.ht .medtitle span,
+.ht .record,
+.ht .option {
+  overflow-wrap: anywhere;
+}
+.ht :is(.medtitle, .record) small {
+  display: block;
+  margin-top: 3px;
+  font-weight: 500;
+}
+.ht .medicon {
+  width: 44px;
+  height: 44px;
+  background: #f0edff;
+  --pill: #8464ee;
+}
+.ht .medicon i {
+  display: block;
+  width: 13px;
+  height: 27px;
+  transform: rotate(42deg);
+  border-radius: 10px;
+  background:
+    linear-gradient(#fffa, transparent 23%),
+    linear-gradient(90deg, #fff5, transparent 70%, #0001),
+    linear-gradient(var(--pill) 50%, #fff 50%);
+  box-shadow:
+    inset -1px -2px 3px #33277e21,
+    1px 2px 4px #29246c22;
+}
+.ht .m1 {
+  background: #e6f4ff;
+  --pill: #4498f8;
+}
+.ht .m2 {
+  background: #fff4da;
+  --pill: #ffaf28;
+}
+.ht .m2 i {
+  background: linear-gradient(90deg, #ffd379, #ffaf28);
+}
+.ht .m3 {
+  background: #ffebf1;
+  --pill: #f76d96;
+}
+.ht .time {
+  font-size: 13px;
+  gap: 6px;
+  color: var(--grey);
+}
+.ht .state {
+  justify-content: center;
+  font-weight: 700;
+  font-size: 12px;
+  border-radius: 10px;
+  background: #efedff;
+  color: var(--purple);
+  height: 34px;
+  gap: 5px;
+}
+.ht .Taken,
+.ht .Skipped {
+  border-radius: 24px;
+  background: #e3f8ef;
+  color: #107953;
+  width: 92px;
+  justify-self: center;
+}
+.ht .Skipped {
+  background: #eee;
+  color: #555;
+}
+.ht .medicine > button:last-child {
+  color: var(--grey);
+  padding: 8px 0;
+}
+.ht select,
+.ht input:not([type="checkbox"]) {
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 9px;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.ht strong {
+  font-size: 36px;
+  letter-spacing: -0.05em;
+  font-weight: 800;
+}
+.ht .adherence p {
+  font-size: 13px;
+}
+.ht .bars {
+  display: flex;
+  height: 158px;
+  gap: 3%;
+  margin: 22px 0 16px;
+  justify-content: space-around;
+}
+.ht .bars > div {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+.ht .bars div div {
+  height: 80%;
+  background: #f1efff;
+  max-width: 30px;
+  border-radius: 8px;
+  display: flex;
+  align-items: end;
+  margin: 0 auto 9px;
+}
+.ht .bars i {
+  width: 100%;
+  background: linear-gradient(#9486ff, #6955ed);
+  border-radius: 7px;
+  transition: height 0.4s;
+}
+.ht .today i {
+  background: #503be6;
+}
+.ht .today small {
+  font-weight: 800;
+  color: var(--purple);
+}
+.ht .adherence .link {
+  margin: 0 auto 10px;
+}
+.ht footer {
+  color: var(--grey);
+  padding: 24px 0;
+  font-size: 12px;
+}
+.ht dialog {
+  margin: auto;
+  padding: 25px;
+  width: min(92%, 430px);
+  border-radius: 20px;
+  background: white;
+  color: var(--ink);
+  max-height: 85dvh;
+}
+.ht dialog::backdrop {
+  background: #15133366;
+  backdrop-filter: blur(5px);
+}
+.ht dialog p {
+  margin: 16px 0;
+}
+.ht .option,
+.ht .record {
+  padding: 16px 0;
+  width: 100%;
+  text-align: left;
+}
+.ht .option > :last-child {
+  margin-left: auto;
+}
+.ht label {
+  display: block;
+  margin-bottom: 18px;
+}
+.ht label :is(input:not([type="checkbox"]), select) {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin-top: 5px;
+  font-size: 16px;
+}
+.ht input {
+  accent-color: var(--purple);
+}
+.ht .notice {
+  background: #29244c;
+  color: white;
+  padding: 14px 20px;
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+
+@media (max-width: 1100px) {
+  .ht .frame {
+    width: 94%;
+  }
+  .ht .stat,
+  .ht .block {
+    padding: 18px;
+  }
+  .ht .stats,
+  .ht .columns {
+    gap: 14px;
+  }
+  .ht .medicine {
+    gap: 7px;
+  }
+  .ht .value {
+    font-size: 27px;
+  }
+  .ht .s1 .spark {
+    width: 30%;
+  }
+  .ht .panorama {
+    background-size: cover;
+    background-position: 38%;
+  }
+  .ht nav {
+    gap: 18px;
+  }
+}
+@media (max-width: 920px) {
+  .ht .columns {
+    grid-template-columns: 1fr;
+  }
+  .ht nav {
+    position: fixed;
+    inset: auto 0 0;
+    height: auto;
+    justify-content: space-around;
+    background: white;
+    border-top: 1px solid var(--line);
+    z-index: 5;
+    gap: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .ht nav button {
+    flex-direction: column;
+    font-size: 11px;
+    gap: 4px;
+    padding: 12px 0;
+    flex: 1;
+  }
+  .ht nav button[aria-current]:after {
+    top: 0;
+  }
+  .ht main {
+    padding: 20px 0 100px;
+  }
+  .ht .spark,
+  .ht .s1 .spark {
+    width: 30%;
+    bottom: 10%;
+  }
+  .ht .panorama {
+    padding: 24px;
+    background-position: 28%;
+  }
+  .ht .top {
+    height: 66px;
+  }
+  .ht .label {
+    font-size: 13px;
+  }
+  .ht .value {
+    font-size: 24px;
+  }
+  .ht .value small {
+    font-size: 12px;
+  }
+}
+@media (max-width: 720px) {
+  .ht .frame {
+    width: 92%;
+  }
+  .ht .brand {
+    font-size: 20px;
+  }
+  .ht .tools {
+    gap: 10px;
+  }
+  .ht .panorama {
+    padding: 22px 19px 72px;
+    background:
+      linear-gradient(180deg, #eeebff 20%, #eeebffbf 48%, transparent 78%),
+      url("/alpine.webp") 84% bottom/auto 165px no-repeat,
+      #eeebff;
+  }
+  .ht h1 {
+    font-size: clamp(21px, 6.2vw, 30px);
+  }
+  .ht .date,
+  .ht .stamp,
+  .ht small {
+    font-size: 11px;
+  }
+  .ht p {
+    font-size: 13px;
+  }
+  .ht .primary {
+    font-size: 12px;
+    padding: 10px 14px;
+  }
+  .ht .panorama .primary {
+    margin-top: 16px;
+  }
+  .ht .stats {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin: 14px 0;
+  }
+  .ht .stat {
+    padding: 13px 14px 13px 68px;
+  }
+  .ht em {
+    position: absolute;
+    left: 15px;
+    top: 24px;
+  }
+  .ht .spark,
+  .ht .s1 .spark {
+    width: 30%;
+    max-height: 56px;
+    bottom: 18%;
+  }
+  .ht .value {
+    margin: 2px 0;
+    font-size: 21px;
+  }
+  .ht .label {
+    font-size: 12px;
+  }
+  .ht h2 {
+    font-size: 16px;
+    gap: 6px;
+  }
+  .ht h2 svg {
+    width: 18px;
+  }
+  .ht .block {
+    padding: 15px;
+  }
+  .ht .link {
+    font-size: 12px;
+  }
+  .ht .medicine {
+    grid-template-columns: 1fr 88px 20px;
+    gap: 1px 6px;
+  }
+  .ht .time {
+    grid-row: 2;
+    margin-left: 48px;
+    font-size: 11px;
+  }
+  .ht .medicine > .state,
+  .ht .medicine > button:last-child {
+    grid-row: 1/3;
+  }
+  .ht .state {
+    grid-column: 2;
+    font-size: 11px;
+    width: 84px;
+  }
+  .ht .medicine > button:last-child {
+    grid-column: 3;
+  }
+  .ht .medtitle {
+    gap: 9px;
+    font-size: 13px;
+  }
+  .ht .medicon {
+    width: 38px;
+    height: 38px;
+  }
+  .ht .record {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ht * {
+    transition: none !important;
+  }
+}
+.ht .demoBar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  background: #342679;
+  color: white;
+  padding: 9px;
+  font-size: 13px;
+}
+.ht .demoBar button {
+  border: 1px solid #ffffff80;
+  padding: 5px 12px;
+  border-radius: 9px;
+}
+.ht[aria-busy="true"] button {
+  pointer-events: none;
+  opacity: 0.65;
+}
+.ht h1,
+.ht dialog p {
+  overflow-wrap: anywhere;
+}
+.ht nav[role],
+.ht .top nav {
+  gap: clamp(14px, 2vw, 34px);
+}
+.ht footer {
+  flex-wrap: wrap;
+}
+@media (max-width: 920px) {
+  .ht .top nav {
+    gap: 0;
+  }
+}

@@ -7,7 +7,7 @@ import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Eye, EyeOff, Mail, Lock, HeartPulse } from "lucide-react";
+import { Eye, EyeOff, Mail, Lock, Activity } from "lucide-react";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -69,7 +69,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center p-6 bg-[#FAFAF9] relative">
+    <div className="auth-screen min-h-screen flex flex-col items-center justify-center p-6 bg-[#FAFAF9] relative">
       {/* Background Blurs */}
       <div className="fixed inset-0 -z-10 overflow-hidden">
         <div className="absolute -top-[10%] -left-[10%] w-[40%] h-[40%] bg-teal-200/20 blur-[120px] rounded-full" />
@@ -81,7 +81,7 @@ export default function LoginPage() {
         <div className="mb-10 text-center md:text-left md:pl-2">
           <div className="inline-flex items-center gap-2 mb-4">
             <div className="w-10 h-10 bg-teal-700 rounded-xl flex items-center justify-center shadow-lg shadow-teal-700/20">
-              <HeartPulse className="w-5 h-5 text-white" />
+              <Activity className="w-5 h-5 text-white" />
             </div>
             <h1 className="text-2xl font-bold tracking-tighter text-teal-700">
               HealthTrack
